@@ -1,0 +1,315 @@
+.menu a {
+    display: inline-block;
+    background-color: #973003;
+    color: white;
+    padding: 15px 32px;
+    margin: 4px 2px;
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 1000;
+}
+.menu a:active {background-color: rgba(171, 94, 6, 0.925);}   
+
+.slider {
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+.slider-track {
+    display: flex;
+    width: max-content;
+    animation: scroll 40s linear infinite;
+}
+
+.slider-track img {
+    flex-shrink: 0;
+    height: 200px;
+    object-fit: cover;
+    margin-right: 12px;
+    border-radius: 15px;
+    transition: 0.4s;
+}
+
+.slider-track img:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 25px rgba(255, 230, 150, 0.8);
+}
+body {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    background: radial-gradient(circle at 20% 30%, #5a3f22, transparent),
+                radial-gradient(circle at 80% 70%, #8b6a3d, transparent),
+                linear-gradient(135deg, #2b1d10, #6b4f2a, #1a120a);
+    color: #f5f1e6;
+    overflow-x: hidden; 
+}
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: moveBg 60s linear infinite;
+    z-index: -1;
+}
+@keyframes moveBg {
+    from { transform: translate(0,0); }
+    to { transform: translate(-200px,-200px); }
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+header h1 {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 2px;
+}
+nav button {
+    margin-left: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #a07a45, #5a3f22);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+nav button:hover {
+    transform: scale(1.08);
+}
+nav button:active {
+    background: #2e1f13;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.9);
+}
+.container {
+    padding: 40px;
+}
+
+.slider {
+    overflow: hidden;
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+}
+.slider img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    margin-right: 12px;
+    border-radius: 15px;
+    transition: 0.4s;
+}
+.slider img:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 25px rgba(255, 230, 150, 0.8);
+}
+@keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+.muzee {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 50px;
+}
+.card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 25px;
+    overflow: hidden;
+    text-align: center;
+    transition: 0.4s;
+    position: relative;
+}
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.6));
+    opacity: 0;
+    transition: 0.3s;
+}
+.card:hover::after {
+    opacity: 1;
+}
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: 0.4s;
+}
+.card:hover img {
+    transform: scale(1.15);
+    box-shadow: 0 0 30px rgba(255,230,150,0.8);
+}
+.card h3 {
+    margin: 15px 0;
+    font-family: 'Cinzel', serif;
+}
+.hex-grid {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 60px;
+    flex-wrap: wrap;
+}
+.hex {
+    width: 110px;
+    height: 110px;
+    background: #8b6a3d;
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    overflow: hidden;
+    transition: 0.4s;
+}
+.hex img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.hex:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 20px rgba(255,230,150,0.8);
+}
+footer {
+    text-align: center;
+    margin-top: 70px;
+    padding: 25px;
+    background: rgba(0,0,0,0.4);
+    font-size: 14px;
+}
+.menu {
+    display: flex;
+    gap: 20px;
+}
+.btn {
+    padding: 12px 25px;
+    border-radius: 15px;
+    border: none;
+    background: linear-gradient(145deg, #a07a45, #5a3f22);
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+.menu a.btn {
+    padding: 12px 24px;
+    margin-left: 10px;
+    position: relative;
+    top: -3px;
+}
+.dropdown {
+    position: relative;
+    z-index: 10;
+}
+
+.dropdown-content {
+    position: absolute;
+    top: 110%;
+    right: 0;
+    left: auto;
+    background: #3b2414;
+    color: #f5f1e6;
+    padding: 15px;
+    border-radius: 15px;
+    width: 220px;
+    z-index: 9999;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: 0.3s;
+    pointer-events: none;
+    word-wrap: break-word;
+}
+.dropdown:hover .dropdown-content {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    backdrop-filter: blur(10px);
+}
+header, .menu {
+    position: relative;
+    z-index: 1000;
+}
+
+.slider {
+    position: relative;
+    z-index: 1;
+}
+.image-row {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    flex-wrap: wrap;
+    margin-top: 60px;
+}
+
+.circle {
+    width: 300px;
+    height: 300px;
+    border: 2px solid black;
+    border-radius: 50%;
+    overflow: hidden;
+    background: rgba(255,255,255,0.08);
+    transition: 0.3s;
+}
+
+.circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.circle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(255,230,150,0.8);
+}
+
+.text-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 50px;
+    flex-wrap: wrap;
+}
+
+.text-box {
+    width: 400px;
+    min-height: 180px;
+    border: 2px solid black;
+    border-radius: 35px;
+    padding: 25px;
+    background: rgba(255,255,255,0.06);
+    color: #f5f1e6;
+    transition: 0.3s;
+}
+
+.text-box:hover {
+    transform: translateY(-5px);
+}
+.card {
+    display: block;
+    position: relative;
+    z-index: 5;
+    text-decoration: none;
+    color: white;
+}
+
+.card::after {
+    pointer-events: none;
+}
+.circle-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.circle-box h3 {
+    margin-top: 10px;
+    text-align: center;
+}
